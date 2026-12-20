@@ -1,0 +1,65 @@
+<header class="site-header">
+
+  <a routerLink="/home" class="site-header__logo">
+    BooCo<span>Shop.</span>
+  </a>
+    <nav aria-label="Navegación principal"
+      (keydown.escape)="onEscape($event)"
+       (focusout)="onFocusOut($event)"
+    >
+    <ul class="site-header__nav-list">
+      <li>
+        <a
+          routerLink="/home"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: false }"
+          ariaCurrentWhenActive="page"
+        >
+          Inicio
+        </a>
+      </li>
+       
+       @for (item of menus; track item.id) {
+          <li
+              class="site-header__nav-item"
+               (pointerenter)="openOnHover(item.id, $event)"
+              (pointerleave)="closeOnPointerLeave($event)"
+            >
+              <button
+                type="button"
+                class="site-header__nav-btn"
+                (click)="onMenuClick(item.id, $event)"
+                [attr.aria-expanded]="openMenu() === item.id"
+                [attr.aria-controls]="openMenu() === item.id? 'dropdown-'+item.id : null "
+                [attr.data-menu]="item.id"
+              >
+                {{item.label}}
+              </button>
+
+              @if (openMenu() === item.id) { 
+                  <div class="site-header__dropdown" 
+                      [id]="'dropdown-'+ item.id">
+                    <strong>{{item.label}}</strong>
+                    <ul>
+                      @for(option of item.options; track option){
+                        <li><span> {{option}} </span></li>  
+                     }
+                    </ul>
+                  </div>
+              }
+        </li>
+      }
+       
+      
+    </ul>
+  </nav>
+
+    <div class="site-header__icons" aria-hidden="true">
+          
+          <svg lucideSearch></svg>
+          <svg lucideShoppingCart></svg>
+          <svg lucideUserRound></svg>
+          <svg lucideMenu></svg>
+    </div>
+
+</header>
